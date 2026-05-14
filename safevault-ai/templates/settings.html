@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Settings — SafeVault AI{% endblock %}
+{% block page_heading %}Security controls{% endblock %}
+{% block page_sub %}Tune posture for deployments — demo fields below.{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <form class="glass card" method="post" action="{{ url_for('settings') }}">
+    <h2 class="card-title">Session &amp; environment</h2>
+    <label class="field">
+      <span>Display name</span>
+      <input type="text" value="{{ session.username }}" disabled />
+    </label>
+    <label class="field">
+      <span>Session timeout (minutes)</span>
+      <input type="number" value="30" disabled />
+    </label>
+    <label class="field">
+      <span>Master rotation reminder</span>
+      <select disabled>
+        <option>Quarterly (recommended)</option>
+      </select>
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Save preferences (demo)</button>
+    <p class="fine-print">Wire these fields to real persistence and policy engines before production use.</p>
+  </form>
+
+  <div class="glass card">
+    <h2 class="card-title">Hardening checklist</h2>
+    <ul class="checklist">
+      <li>Set <code>SAFEVAULT_SECRET_KEY</code> in the environment.</li>
+      <li>Serve only over HTTPS and set <code>SESSION_COOKIE_SECURE=True</code>.</li>
+      <li>Store Fernet keys in a KMS — never commit them.</li>
+      <li>Add CSRF tokens (Flask-WTF) for all mutating forms.</li>
+      <li>Rate-limit authentication endpoints.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

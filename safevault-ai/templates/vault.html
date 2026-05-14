@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Vault — SafeVault AI{% endblock %}
+{% block page_heading %}Encrypted vault{% endblock %}
+{% block page_sub %}Secrets are decrypted only for your authenticated session.{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <form class="glass card" method="post" action="{{ url_for('vault') }}">
+    <input type="hidden" name="action" value="add" />
+    <h2 class="card-title">Add credential</h2>
+    <label class="field">
+      <span>Website / title</span>
+      <input type="text" name="website" required maxlength="200" placeholder="e.g. app.example.com" />
+    </label>
+    <label class="field">
+      <span>Email or username</span>
+      <input type="text" name="email" required maxlength="200" />
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <div class="input-row">
+        <input type="password" id="newPassword" name="password" required maxlength="512" class="flex-1" />
+        <button type="button" class="btn btn-ghost btn-sm js-toggle-vis" data-target="#newPassword">Show</button>
+      </div>
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <input type="text" name="category" maxlength="64" placeholder="Work, Finance, Social…" value="General" list="cat-list" />
+      <datalist id="cat-list">
+        {% for c in categories %}
+        <option value="{{ c }}"></option>
+        {% endfor %}
+      </datalist>
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Encrypt & save</button>
+  </form>
+
+  <div class="glass card">
+    <h2 class="card-title">Quick tools</h2>
+    <p class="muted">Jump to the generator for high-entropy secrets, then paste them here.</p>
+    <a class="btn btn-ghost btn-block" href="{{ url_for('generator') }}">Open password generator</a>
+    <div class="divider"></div>
+    <p class="fine-print">Deleting an entry cannot be undone. Copies use the clipboard API in your browser.</p>
+  </div>
+</div>
+
+<div class="glass card mt-lg">
+  <div class="card-head wrap">
+    <h2>Stored credentials</h2>
+    <div class="toolbar">
+      <label class="field-inline">
+        <span class="sr-only">Search</span>
+        <input type="search" id="vaultSearch" class="search-input" placeholder="Search site, email, category…" />
+      </label>
+      <label class="field-inline">
+        <span>Category</span>
+        <select id="categoryFilter" class="search-input">
+          <option value="">All</option>
+          {% for c in categories %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+  </div>
+
+  {% if entries %}
+  <div class="table-wrap">
+    <table class="data-table" id="vaultTable">
+      <thead>
+        <tr>
+          <th>Site</th>
+          <th>Identity</th>
+          <th>Password</th>
+          <th>Category</th>
+          <th>Strength</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in entries %}
+        <tr
+          data-search="{{ (e.website ~ ' ' ~ e.email ~ ' ' ~ e.category)|lower }}"
+          data-category="{{ e.category|lower }}"
+        >
+          <td>{{ e.website }}</td>
+          <td>{{ e.email }}</td>
+          <td>
+            <div class="secret-cell">
+              <input
+                class="secret-input"
+                type="password"
+                readonly
+                value="{{ e.password }}"
+                id="pwd-{{ e.id }}"
+              />
+              <button type="button" class="btn btn-ghost btn-sm js-toggle-vis" data-target="#pwd-{{ e.id }}">Show</button>
+            </div>
+          </td>
+          <td><span class="tag">{{ e.category }}</span></td>
+          <td>
+            <span class="pill pill-{{ e.analysis.level|lower }}" title="{{ e.analysis.recommendations|join(' ') }}">
+              {{ e.analysis.level }} ({{ e.analysis.score }})
+            </span>
+          </td>
+          <td class="actions">
+            <button type="button" class="btn btn-ghost btn-sm js-copy" data-copy-target="#pwd-{{ e.id }}">Copy</button>
+            <form method="post" action="{{ url_for('vault') }}" class="inline-form" onsubmit="return confirm('Delete this entry?');">
+              <input type="hidden" name="action" value="delete" />
+              <input type="hidden" name="entry_id" value="{{ e.id }}" />
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Vault is empty. Add your first credential with the form above.</p>
+  {% endif %}
+</div>
+{% endblock %}

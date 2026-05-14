@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}SafeVault AI — Home{% endblock %}
+{% block page_heading %}Next-gen credential security{% endblock %}
+{% block page_sub %}Encrypt locally. Analyze strength. Learn from AI guidance.{% endblock %}
+{% block content %}
+<section class="hero grid-2">
+  <div class="glass card hero-copy">
+    <p class="eyebrow">Cybersecurity portfolio build</p>
+    <h2 class="hero-title">Your passwords, sealed behind <span class="text-gradient">Fernet encryption</span>.</h2>
+    <p class="lead">
+      SafeVault AI is a Flask + SQLite demo vault with session authentication, Werkzeug password hashing,
+      and at-rest encryption for every stored secret.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('register') }}">Create account</a>
+      <a class="btn btn-ghost" href="{{ url_for('login') }}">Sign in</a>
+    </div>
+    <ul class="checklist">
+      <li>Session-protected dashboard</li>
+      <li>Strength engine + generator</li>
+      <li>AI-style defensive guidance</li>
+    </ul>
+  </div>
+  <div class="glass card hero-panel">
+    <h3>Live threat posture</h3>
+    <div class="stat-row">
+      <div>
+        <span class="stat-label">Encryption</span>
+        <span class="stat-value text-neon">AES-128 (Fernet)</span>
+      </div>
+      <div>
+        <span class="stat-label">Transport</span>
+        <span class="stat-value">Use HTTPS in prod</span>
+      </div>
+    </div>
+    <div class="mini-chart">
+      <div class="bar b1"></div>
+      <div class="bar b2"></div>
+      <div class="bar b3"></div>
+      <div class="bar b4"></div>
+    </div>
+    <p class="fine-print">Animations are illustrative. Always deploy TLS, rotate keys, and enable MFA for real services.</p>
+  </div>
+</section>
+{% endblock %}

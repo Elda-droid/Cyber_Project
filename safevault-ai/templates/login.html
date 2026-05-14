@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login — SafeVault AI{% endblock %}
+{% block page_heading %}Welcome back{% endblock %}
+{% block page_sub %}Authenticate to unlock your encrypted vault.{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <form class="glass card auth-card" method="post" action="{{ url_for('login') }}" autocomplete="on">
+    <h2 class="card-title">Sign in</h2>
+    <label class="field">
+      <span>Username</span>
+      <input type="text" name="username" required minlength="3" maxlength="64" pattern="[a-zA-Z0-9_]+" />
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <input type="password" name="password" required minlength="8" maxlength="256" />
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Enter vault</button>
+    <p class="muted center">New operator? <a href="{{ url_for('register') }}">Register</a></p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Register — SafeVault AI{% endblock %}
+{% block page_heading %}Create your vault{% endblock %}
+{% block page_sub %}Passwords are hashed with Werkzeug before touching the database.{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <form class="glass card auth-card" method="post" action="{{ url_for('register') }}" autocomplete="off">
+    <h2 class="card-title">Register</h2>
+    <label class="field">
+      <span>Username</span>
+      <input type="text" name="username" required minlength="3" maxlength="64" pattern="[a-zA-Z0-9_]+" title="Letters, numbers, underscore" />
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <input type="password" name="password" required minlength="8" maxlength="256" />
+    </label>
+    <label class="field">
+      <span>Confirm password</span>
+      <input type="password" name="confirm_password" required minlength="8" maxlength="256" />
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    <p class="muted center">Already secured? <a href="{{ url_for('login') }}">Login</a></p>
+  </form>
+</div>
+{% endblock %}

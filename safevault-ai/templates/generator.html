@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Generator — SafeVault AI{% endblock %}
+{% block page_heading %}Entropy factory{% endblock %}
+{% block page_sub %}Cryptographically strong passwords using Python secrets.{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <form class="glass card" method="post" action="{{ url_for('generator') }}">
+    <h2 class="card-title">Generate password</h2>
+    <label class="field">
+      <span>Length (12–64)</span>
+      <input type="number" name="length" min="12" max="64" value="20" required />
+    </label>
+    <p class="muted">Uses mixed case letters, digits, and symbols until strength is <strong>Strong</strong>.</p>
+    <button class="btn btn-primary btn-block" type="submit">Generate</button>
+  </form>
+
+  <div class="glass card">
+    <h2 class="card-title">Output</h2>
+    {% if generated %}
+    <div class="output-block">
+      <code id="genOut" class="mono">{{ generated }}</code>
+      <div class="row-actions">
+        <button type="button" class="btn btn-ghost btn-sm js-copy" data-copy-target="#genPlain">Copy</button>
+        <button type="button" class="btn btn-ghost btn-sm js-toggle-vis" data-target="#genPlain">Reveal in field</button>
+      </div>
+      <input type="password" class="secret-input mt-sm" id="genPlain" readonly value="{{ generated }}" />
+    </div>
+    {% if analysis %}
+    <div class="mt-md">
+      <span class="pill pill-{{ analysis.level|lower }}">{{ analysis.level }}</span>
+      <span class="muted">Score {{ analysis.score }}/100</span>
+      <ul class="tip-list compact">
+        {% for r in analysis.recommendations %}
+        <li>{{ r }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% else %}
+    <p class="muted">Submit the form to mint a new secret.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

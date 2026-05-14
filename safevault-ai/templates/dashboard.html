@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SafeVault AI{% endblock %}
+{% block page_heading %}Mission control{% endblock %}
+{% block page_sub %}Operational metrics for your credential vault.{% endblock %}
+{% block content %}
+<div class="grid-3">
+  <div class="glass card metric">
+    <span class="metric-label">Total passwords</span>
+    <span class="metric-value">{{ vault_count }}</span>
+    <span class="metric-hint">Unique entries in vault</span>
+  </div>
+  <div class="glass card metric">
+    <span class="metric-label">Security score</span>
+    <span class="metric-value text-gradient">{{ overall_strength.score }}<small>/100</small></span>
+    <span class="pill pill-{{ 'na' if overall_strength.level == 'N/A' else overall_strength.level|lower }}">{{ overall_strength.level }}</span>
+  </div>
+  <div class="glass card metric">
+    <span class="metric-label">Encryption</span>
+    <span class="metric-value text-neon">Fernet</span>
+    <span class="metric-hint">Symmetric at-rest protection</span>
+  </div>
+</div>
+
+<div class="grid-2 mt-lg">
+  <div class="glass card">
+    <div class="card-head">
+      <h2>AI security recommendations</h2>
+      <span class="chip">Defensive guidance</span>
+    </div>
+    <ul class="tip-list">
+      {% for tip in ai_tips %}
+      <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="glass card">
+    <div class="card-head">
+      <h2>Strength summary</h2>
+    </div>
+    {% for line in overall_strength.recommendations %}
+    <p class="rec-line">{{ line }}</p>
+    {% endfor %}
+    <div class="progress">
+      <div class="progress-bar" style="width: {{ overall_strength.score }}%"></div>
+    </div>
+  </div>
+</div>
+
+<div class="glass card mt-lg">
+  <div class="card-head">
+    <h2>Recently added</h2>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('vault') }}">Open vault</a>
+  </div>
+  {% if recent_passwords %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Site</th>
+          <th>Identity</th>
+          <th>Category</th>
+          <th>Strength</th>
+          <th>Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recent_passwords %}
+        <tr>
+          <td>{{ row.website }}</td>
+          <td>{{ row.email }}</td>
+          <td><span class="tag">{{ row.category }}</span></td>
+          <td><span class="pill pill-{{ row.strength.level|lower }}">{{ row.strength.level }} ({{ row.strength.score }})</span></td>
+          <td class="muted">{{ row.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No entries yet. Add your first password from the vault page.</p>
+  {% endif %}
+</div>
+{% endblock %}
